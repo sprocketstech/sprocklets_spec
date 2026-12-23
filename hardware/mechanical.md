@@ -74,6 +74,12 @@ This applies to every board, including the power boards' 8-pin Out.
 
 Center the pins on the 2 su width, or on their 2 su half of a corner board. When two boards are fully mated, their edges meet. Nothing else **may** extend past the In or Out edge, because it would keep the boards apart.
 
+### Terminal blocks
+
+Terminal blocks **must** be on the board's outer long edge, with their wire openings facing it: the left edge seen from In towards Out, nearest pin 6 of the chain connectors (the top edge in KiCad, with In on the left). The wire-entry face is level with the edge.
+
+A corner board (`S-CRN`) turns the chain to the right, so this edge is on the outside of both rows, where wires can reach it.
+
 ### Mounting holes
 
 Structure boards, `P-USB-CP` and controllers without PWR In **must** have two mounting holes. A controller with PWR In (`C-ESP-12P`) needs none, because the power board has them. They are optional on other boards.
@@ -90,7 +96,7 @@ Where a connector covers a corner, move the hole along the long edge, or into th
 
 | Board | Hole position |
 |-------|---------------|
-| `S-SPC-01` | Between the connectors: 8.7 mm from the In edge, 4.0 mm from each long edge |
+| `S-SPC-02` | Between the connectors: 8.7 mm from the In edge, 4.0 mm from each long edge |
 | `S-CRN-01` | Both in the In half: 4.0 mm from the edge opposite the connectors, and 4.0 mm and 21.4 mm from the In-side edge. The Out socket covers the other corner |
 | `P-USB-CP` | 3.97 mm instead of 4.0 mm from the long edges, to clear the USB-C connector |
 
