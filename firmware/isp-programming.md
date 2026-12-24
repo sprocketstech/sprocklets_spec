@@ -32,14 +32,14 @@ flowchart LR
 | `MOSI` | PB0 | `SDA` | In plug, pin 3 |
 | `SCK` | PB2 | `SCL` | In plug, pin 4 |
 | `MISO` | PB1 | `CPGM_OUT` | **Out socket, pin 6** |
-| `VCC` (3.3 V) | VCC | `+3V3` | In plug, pin 5 |
+| `VCC` (3.3 V or 5 V) | VCC | `+3V3` | In plug, pin 5 |
 | `GND` | GND | `GND` | In plug, pin 2 |
 
 `MISO` is the reason both sides are needed. At runtime PB1 drives `CPGM_OUT` to wake the next cog in the chain. That signal only appears on the Out socket — there is no path to `MISO` through the In plug alone.
 
 ## Programmer fixture
 
-Two adapters make up the two-sided approach. Neither has a board design yet; the tables below define them:
+Two adapters make up the two-sided approach. Their KiCad projects are in `boards/dev/` of the `sprocklets` repo, and the tables below define them:
 
 ### In-side adapter (`V-COG-P1`)
 
@@ -54,14 +54,16 @@ A 6-pin Samtec **socket** (`SSW-106-02-G-S-RA`) mates with the cog's **In plug**
 | 5 | `VCC` | 5 (`+3V3`) |
 | 6 | `RESET` | 6 (`CPGM`) |
 
-Fixture socket pin *n* mates with cog In plug pin *n*, like any Out socket. The cog has no regulator: the ATtiny85 is powered from `+3V3`, so the programmer **must** supply 3.3 V target VCC on fixture pin 5 (set the USBasp to 3.3 V).
+Fixture socket pin *n* mates with cog In plug pin *n*, like any Out socket. The cog has no regulator: the ATtiny85 is powered from `+3V3`, so the programmer **must** supply target VCC on fixture pin 5. Either 3.3 V or 5 V works.
+
+With a 5 V programmer, the cog's `+3V3` rail and its `SDA`, `SCL` and `CPGM` lines are at 5 V, and `+3V3` and the I2C lines are also on its Out socket. The cog **must** therefore be disconnected from the chain, and any 3.3 V device wired to it (`G-GPIO-01` terminals, `G-DHT-01` module header) **must** be removed first.
 
 The 2×3 header pinout on `V-COG-P1`:
 
 | Header pin | Signal |
 |------------|--------|
 | 1 | `MISO` (routed to Out-side tap) |
-| 2 | `VCC` (3.3 V) |
+| 2 | `VCC` (3.3 V or 5 V) |
 | 3 | `SCK` |
 | 4 | `MOSI` |
 | 5 | `RESET` |
@@ -81,11 +83,12 @@ A 6-pin Samtec **plug** (`TSW-106-16-G-S-RA`) mates with the cog's **Out socket*
 
 To flash a cog:
 
-1. Connect the **In-side adapter** socket to the cog's In plug.
-2. Connect the **Out-side adapter** plug to the cog's Out socket.
-3. Join the `MISO` lines from both adapters (or use a unified fixture that includes both connectors).
-4. Connect the ISP header to a USBasp.
-5. Run `scripts/flash-firmware <BOARD>` (or `scripts/flash-firmware.ps1`) from the `sprocklets` repo root.
+1. Disconnect the cog from the chain, and from any 3.3 V device wired to it.
+2. Connect the **In-side adapter** socket to the cog's In plug.
+3. Connect the **Out-side adapter** plug to the cog's Out socket.
+4. Join the `MISO` lines from both adapters (or use a unified fixture that includes both connectors).
+5. Connect the ISP header to a USBasp.
+6. Run `scripts/flash-firmware <BOARD>` (or `scripts/flash-firmware.ps1`) from the `sprocklets` repo root.
 
 A production fixture would integrate both adapters into a single jig that sandwiches the cog — plug on one face, socket on the other — with one ISP header out.
 

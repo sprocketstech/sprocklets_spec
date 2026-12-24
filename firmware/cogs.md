@@ -42,7 +42,7 @@ The ATtiny85 has few pins. Sprocklets deliberately reuse the chain bus pins for 
 | VCC | power | `+3V3` logic | In plug pin 5 |
 | GND | ground | `GND` | In plug pin 2 |
 
-The ATtiny85 runs from `+3V3` (In plug pin 5). The cog has no regulator, so an ISP programmer supplies 3.3 V target VCC on that pin.
+The ATtiny85 runs from `+3V3` (In plug pin 5). The cog has no regulator, so an ISP programmer supplies target VCC on that pin: 3.3 V, or 5 V with the cog [disconnected from the chain](isp-programming.md#in-side-adapter-v-cog-p1).
 
 ### Why both connectors are needed for programming
 
