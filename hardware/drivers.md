@@ -2,8 +2,6 @@
 
 Output cogs (`G-` boards whose primary function is actuation) drive loads — LEDs, relays, motors, and similar outputs. They receive commands over I2C from the controller and execute timing and effects locally.
 
-Legacy name: **driver** (`D-` prefix). New boards use `G-` only (e.g. `G-LED-5V` replaces `D-LED-5V`).
-
 ## Role
 
 An output cog:
@@ -59,7 +57,7 @@ See [Cog firmware](../firmware/cogs.md) for the shared runtime, pin multiplexing
 
 Registers include `ledState`, `ledEffect`, `ledBrightness`, and switch-related fields. The switch can trigger local actions (toggle LED) or expose press events to the controller.
 
-ESPHome integration: `sprocklet_led5v` component (legacy name; maps to `G-LED-5V`).
+ESPHome integration: `sprocklet_led5v` component.
 
 ### `G-LED-WS` — addressable LED strip cog
 

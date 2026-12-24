@@ -73,7 +73,7 @@ Used on cog Out edges, structure boards, and the **controller Chain Out** connec
 
 When two boards mate, Out pin *n* meets In pin *n*: both Samtec right-angle parts sit on the top side, facing out of opposite edges, so their pad rows run the same way along the edge and each contact passes straight through. `CPGM_OUT` on the upstream Out socket (pin 6) therefore connects to `CPGM` on the downstream In plug (pin 6), and `+5V`, `GND`, `SDA`, `SCL` and `+3V3` meet the same pin numbers.
 
-The Out pinout is the In pinout with pin 6 driven by the cog (`CPGM_OUT`) instead of received (`CPGM`). (Until 2026-11 the Out socket was numbered in reverse, Out pin *n* ↔ In pin 7−*n*, inherited from the legacy 9159 connectors. With the Samtec TSW/SSW pair that reversal can't happen physically, so boards drawn to it would put `CPGM_OUT` on the next cog's `+5V`.)
+The Out pinout is the In pinout with pin 6 driven by the cog (`CPGM_OUT`) instead of received (`CPGM`).
 
 ### Controller power — PWR In socket (female, 8-pin)
 

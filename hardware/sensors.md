@@ -2,7 +2,7 @@
 
 Input cogs (`G-` boards whose primary function is measurement or sensing) read physical signals — temperature, humidity, voltage, button presses — and expose readings as I2C registers for the controller to poll.
 
-Legacy name: **sensor** (`S-` prefix). New boards use **`G-`**. The `S-` prefix is reserved for **structure** boards only (`S-CRN`, `S-SPC`, `S-TRM`).
+Input cogs use the `G-` prefix. The `S-` prefix is reserved for **structure** boards (`S-CRN`, `S-SPC`, `S-TRM`).
 
 ## Role
 

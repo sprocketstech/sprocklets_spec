@@ -13,7 +13,7 @@ Every Sprocklet board belongs to exactly one category. The category determines t
 | `C-` | Controller | I2C bus master; runs host firmware (ESPHome, etc.) and programs cog addresses. |
 | `P-` | Power | Power injection or programming adapter; no I2C cog logic |
 
-Legacy designs used `D-` (driver) and `S-` (sensor) for cogs. New work uses **`G-` only** for MCU chain boards. Example: `D-LED-5V` → `G-LED-5V`.
+Cogs use **`G-` only**, whether they drive a load or read a sensor.
 
 Structure boards (`S-CRN`, `S-SPC`, `S-TRM`) use the `S-` prefix for **passthrough only** — not for sensors.
 

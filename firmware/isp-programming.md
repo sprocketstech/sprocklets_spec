@@ -39,7 +39,7 @@ flowchart LR
 
 ## Programmer fixture
 
-Two adapters make up the two-sided approach. The legacy prototypes of the same names used 9159 connectors, which don't mate with the Samtec pair, so they need a redesign to the tables below:
+Two adapters make up the two-sided approach. Neither has a board design yet; the tables below define them:
 
 ### In-side adapter (`V-COG-P1`)
 

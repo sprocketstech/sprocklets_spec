@@ -26,7 +26,7 @@ Default controller pins (`C-ESP-12`, `C-ESP-12P`): SDA=GPIO4, SCL=GPIO5.
 | `0x77` | Not used |
 | `0x78` – `0x7F` | Not used. Reserved by the I2C specification |
 
-The programming address was `0x00` until 2026-12-17, then `0x77` until 2026-12-20. At `0x00`, cogs that already had an address still acknowledged writes, as the I2C general call allows, so the controller couldn't tell that the next cog was still booting or that the chain had ended. `0x77` is used by many common sensors (BME280, BMP280, BMP180, MS5611, DPS310 and others), which would acknowledge address-programming writes in place of a cog. `0x0A` is not used by any device in the Adafruit I2C address list, and is outside the SMBus alert response address (`0x0C`). Cogs and controllers on different programming addresses can't be mixed in one chain: update the controller and every cog together.
+`0x0A` is not used by any device in the Adafruit I2C address list, and is outside the SMBus alert response address (`0x0C`). `0x00` can't be the programming address: it is the I2C general call, which cogs that already have an address acknowledge too, so the controller couldn't tell that the next cog is still booting or that the chain has ended. `0x77` can't either: many common sensors use it (BME280, BMP280, BMP180, MS5611, DPS310 and others) and would acknowledge address-programming writes in place of a cog.
 
 ### Other devices on the chain bus
 
@@ -78,7 +78,7 @@ Every device shares the same header layout. Device-specific registers begin at o
 
 ### Special register: `0xff`
 
-Register `0xff` (`SET_DEVICE_ADDR_REGISTER`; host constant `SPROCKLET_SET_ADDRESS_REGISTER`) is outside the normal register file and has protocol-specific behavior. A register file is therefore at most 255 bytes (registers `0x00`–`0xfe`), and no sprk register may be placed at `0xff`. (Until 2026-11 this register was `0x7f`, which collided with register files longer than 127 bytes, such as `G-LED-WS`. Cogs and controllers on the two numbers can't be mixed in one chain: update the controller and every cog together.)
+Register `0xff` (`SET_DEVICE_ADDR_REGISTER`; host constant `SPROCKLET_SET_ADDRESS_REGISTER`) is outside the normal register file and has protocol-specific behavior. A register file is therefore at most 255 bytes (registers `0x00`–`0xfe`), and no sprk register may be placed at `0xff`.
 
 | State | Write `0xff` | Read `0xff` |
 |-------|--------------|-------------|
@@ -175,7 +175,7 @@ sequenceDiagram
 
 1. **Reset chain** — Controller drives `CPGM` low for at least 10 ms, then high. Every cog on the chain resets, and the first one boots and listens at `0x0A`.
 2. **For each cog** (in position order):
-   1. **Assign address** — Write 2 bytes to I2C address `0x0A`: `[0xff, address]`, with the [assigned address](#assigned-addresses) of this position. A cog takes about 5 ms to boot with the [reference fuses](../firmware/cogs.md#fuse-settings) (about 65 ms with the older `lfuse` `0xE2`) and doesn't acknowledge until then, so repeat the write every **5 ms** while it returns error code `2` (not acknowledged). Give up after **200 ms**: there is no cog at this position.
+   1. **Assign address** — Write 2 bytes to I2C address `0x0A`: `[0xff, address]`, with the [assigned address](#assigned-addresses) of this position. A cog takes about 5 ms to boot with the [reference fuses](../firmware/cogs.md#fuse-settings) and doesn't acknowledge until then, so repeat the write every **5 ms** while it returns error code `2` (not acknowledged). Give up after **200 ms**: there is no cog at this position.
    2. **Verify address** — Read register `0xff` at the new address. Repeat until the returned value matches the assigned address (max 10 attempts, 5 ms apart). If it never matches, repeat the address assignment once for the same position.
    3. **Verify device** — Read `device_id` at register 0 and compare it with the configuration. Then read `device_version` at register 2 and use the register map of that version. If the controller has no map for it, it **must not** access any other register of the cog, and reports a [fault](#fault-reporting).
    4. **Next cog** — The addressed cog's `CPGM_OUT` is now high, booting the next cog at `0x0A`. Go straight on to it: no fixed delay is needed.

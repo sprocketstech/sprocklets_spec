@@ -55,7 +55,7 @@ Typical assembly:
 | Input | 6-pin serial header: 1 `GND`, 2 `DTR`, 3 `+5V`, 4 `TXD`, 5 `RXD`, 6 `RTS` (names from the adapter's side), 3.3 V logic |
 | Output | 8-pin Samtec plug to controller **PWR In** socket |
 | Purpose | Flash ESP8266 firmware via UART while supplying power |
-| Regulation | On-board `+3V3` regulator from FTDI `+5V`. The current design uses the earlier AP2115M-3.3 (SOIC-8). As a bench adapter it has no fuse and no TVS |
+| Regulation | On-board `+3V3` regulator from FTDI `+5V`: AP2115M-3.3 (SOIC-8). As a bench adapter it has no fuse and no TVS |
 | Pinout | [Standard power Out pinout](connector-and-bus.md#power-board--out-plug-male-8-pin); pins 1–7 used, 8 (`ADC` sense) optional |
 
 This board is a development tool. It routes FTDI serial and auto-flash lines (`DTR`/`RTS` → `GPIO0`/`RST`) to the controller PWR In connector, each through 1 kΩ, enabling hands-free ESP8266 firmware upload.
