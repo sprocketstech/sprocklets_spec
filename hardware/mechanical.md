@@ -48,7 +48,7 @@ A board that is 3 su long × 2 su wide measures 1.5 in × 1.0 in (38.1 mm × 25.
 | `4su` | 4 × 2 | 2.0″ × 1.0″ | 50.8 × 25.4 mm | `C-ESP-H2` |
 | `5su` | 5 × 2 | 2.5″ × 1.0″ | 63.5 × 25.4 mm | `C-ESP-12` |
 | `6su` | 6 × 2 | 3.0″ × 1.0″ | 76.2 × 25.4 mm | `C-ESP-12P` |
-| Corner | *N* × 4 | *N*/2″ × 2.0″ | 12.7 *N* × 50.8 mm | `S-RCN-01`, `S-LCN-01` (1 su long), `S-RCN-02` (2 su long) |
+| Corner | *N* × 4 | *N*/2″ × 2.0″ | 12.7 *N* × 50.8 mm | `S-RCN-01`, `S-LCN-01` (1 su long), `S-RCN-02`, `S-LCN-02` (2 su long) |
 | `{N}su` | *N* × 2 | *N*/2″ × 1.0″ | 12.7 *N* × 25.4 mm | Any straight board |
 
 Choose the shortest length that fits the circuit.
