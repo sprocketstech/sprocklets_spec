@@ -202,7 +202,7 @@ On ATtiny85 cogs, the standard pin mapping is:
 
 ## Structure boards
 
-Structure boards have no MCU and use the **6-pin** chain connector only. Corners (`S-CRN`) and spacers (`S-SPC`) change the chain's geometry and pass all six bus signals straight through. Terminators (`S-TRM`) end the chain mechanically: they have only a Chain In plug, with `GND` connected and the other five pins left open.
+Structure boards have no MCU and use the **6-pin** chain connector only. Corners (`S-RCN` turns right, `S-LCN` turns left) and spacers (`S-SPC`) change the chain's geometry and pass all six bus signals straight through. Terminators (`S-TRM`) end the chain mechanically: they have only a Chain In plug, with `GND` connected and the other five pins left open.
 
 ## `G-I2C-01` — I2C breakout
 

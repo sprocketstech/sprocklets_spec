@@ -10,12 +10,12 @@ One sprocklet unit is **0.5 in (12.7 mm)**. Straight boards are 2 su wide, corne
 |-----------|----------|--------|
 | Length (along chain), per su | 0.5 in | 12.7 mm |
 | Width (across chain), straight boards: 2 su | 1.0 in | 25.4 mm |
-| Width, corner boards (`S-CRN`): 4 su | 2.0 in | 50.8 mm |
+| Width, corner boards (`S-RCN`, `S-LCN`): 4 su | 2.0 in | 50.8 mm |
 
 Every board's width and length **must** be a whole number of su:
 
 - A straight board **must** be 2 su wide.
-- A corner board (`S-CRN`) **must** be 4 su wide. Its Chain In and Chain Out sit side by side on the same edge, each centered on its own 2 su half, so the chain turns back on itself and the assembly stays square on the grid.
+- A corner board **must** be 4 su wide. Its Chain In and Chain Out sit side by side on the same edge, each centered on its own 2 su half, so the chain turns back on itself and the assembly stays square on the grid. Seen from above along the chain, a right corner (`S-RCN`) has its Out to the right of its In, and a left corner (`S-LCN`) to the left. Two corners that turn the same way lead the chain back into itself, so a chain of three or more rows **must** alternate them.
 
 Board form names and templates encode the length (e.g. `3su_wtiny` is 3 su long).
 
@@ -48,7 +48,7 @@ A board that is 3 su long × 2 su wide measures 1.5 in × 1.0 in (38.1 mm × 25.
 | `4su` | 4 × 2 | 2.0″ × 1.0″ | 50.8 × 25.4 mm | `C-ESP-H2` |
 | `5su` | 5 × 2 | 2.5″ × 1.0″ | 63.5 × 25.4 mm | `C-ESP-12` |
 | `6su` | 6 × 2 | 3.0″ × 1.0″ | 76.2 × 25.4 mm | `C-ESP-12P` |
-| Corner | *N* × 4 | *N*/2″ × 2.0″ | 12.7 *N* × 50.8 mm | `S-CRN-01` (1 su long), `S-CRN-02` (2 su long) |
+| Corner | *N* × 4 | *N*/2″ × 2.0″ | 12.7 *N* × 50.8 mm | `S-RCN-01`, `S-LCN-01` (1 su long), `S-RCN-02` (2 su long) |
 | `{N}su` | *N* × 2 | *N*/2″ × 1.0″ | 12.7 *N* × 25.4 mm | Any straight board |
 
 Choose the shortest length that fits the circuit.
@@ -78,7 +78,7 @@ Center the pins on the 2 su width, or on their 2 su half of a corner board. When
 
 Terminal blocks **must** be on the board's outer long edge, with their wire openings facing it: the left edge seen from In towards Out, nearest pin 6 of the chain connectors (the top edge in KiCad, with In on the left). The wire-entry face is level with the edge.
 
-A corner board (`S-CRN`) turns the chain to the right, so this edge is on the outside of both rows, where wires can reach it.
+After a right corner (`S-RCN`) this edge is on the outside of both rows, where wires can reach it. After a left corner (`S-LCN`) it faces the row before, so in a chain of three or more rows the terminal blocks of rows 2 and 3 face each other. Boards with terminal blocks *should* go in row 1 of such a chain.
 
 ### Mounting holes
 
@@ -97,7 +97,7 @@ Where a connector covers a corner, move the hole along the long edge, or into th
 | Board | Hole position |
 |-------|---------------|
 | `S-SPC-02` | Between the connectors: 8.7 mm from the In edge, 4.0 mm from each long edge |
-| `S-CRN-01` | Both in the In half: 4.0 mm from the edge opposite the connectors, and 4.0 mm and 21.4 mm from the In-side edge. The Out socket covers the other corner |
+| `S-RCN-01`, `S-LCN-01` | Both in the In half: 4.0 mm from the edge opposite the connectors, and 4.0 mm and 21.4 mm from the In-side edge. The Out socket covers the other corner |
 | `P-USB-CP` | 3.97 mm instead of 4.0 mm from the long edges, to clear the USB-C connector |
 
 BOM properties are defined in the main `sprocklets` repository (`components/README.md`). Panelization and fiducial conventions are not yet documented.

@@ -15,7 +15,7 @@ Every Sprocklet board belongs to exactly one category. The category determines t
 
 Cogs use **`G-` only**, whether they drive a load or read a sensor.
 
-Structure boards (`S-CRN`, `S-SPC`, `S-TRM`) use the `S-` prefix for **passthrough only** — not for sensors.
+Structure boards (`S-RCN`, `S-LCN`, `S-SPC`, `S-TRM`) use the `S-` prefix for **passthrough only** — not for sensors.
 
 ## Part numbering
 
@@ -29,11 +29,11 @@ Board part numbers follow:
 |-------|-------------|---------|
 | Category | Single-letter prefix from the table above | `G` |
 | Name | Short functional identifier, typically 2–4 tokens | `LED-5V` |
-| Number | Two-digit number that tells apart boards of the same name (`S-CRN-01` and `S-CRN-02` are different boards); often omitted | `01` |
+| Number | Two-digit number that tells apart boards of the same name (`S-RCN-01` and `S-RCN-02` are different boards); often omitted | `01` |
 
 The PCB revision is not part of the name: it is the `v<N>` on the bottom silkscreen (see [board marking](mechanical.md#pcb-requirements)).
 
-Examples: `C-ESP-12`, `C-ESP-H2`, `G-LED-5V`, `G-LED-WS`, `G-GPIO-01`, `G-DHT-01`, `P-USB-CP`, `S-CRN-01`.
+Examples: `C-ESP-12`, `C-ESP-H2`, `G-LED-5V`, `G-LED-WS`, `G-GPIO-01`, `G-DHT-01`, `P-USB-CP`, `S-RCN-01`.
 
 ## Shared requirements (all board types)
 
