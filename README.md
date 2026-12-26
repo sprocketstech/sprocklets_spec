@@ -11,6 +11,7 @@ Normative documentation for the Sprocklets modular hardware ecosystem.
 - [Output cogs](hardware/drivers.md) — actuator and load cogs (`G-` boards, output function)
 - [Input cogs](hardware/sensors.md) — measurement and input cogs (`G-` boards, input function)
 - [Standard components](hardware/components.md) — the one parts list every board uses
+- [Surface-mount builds and boards](hardware/surface-mount.md) — the `smt_0402` build and the boards that only exist in surface-mount
 - [Power](hardware/power.md) — power injection and programming adapters (`P-` boards)
 
 ## Protocol

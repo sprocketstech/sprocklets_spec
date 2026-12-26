@@ -9,6 +9,8 @@ Every board draws from this one list, so a value is the same orderable part on e
 3. Each value has exactly **one** manufacturer part number per build (`tht`, `smt_0805`).
 4. A part's builds **should** be pin-compatible: same pin numbers and functions in every package. One schematic can then serve every build, with only footprints and part numbers changing.
 
+Surface-mount builds and boards are in [their own specification](surface-mount.md).
+
 ## Passives
 
 | Value | Catalog name | `tht` | `smt_0805` | Use |

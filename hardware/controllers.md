@@ -2,6 +2,8 @@
 
 Controllers (`C-` boards) are the I2C bus master for a Sprocklet chain. They connect to a host platform (Wi-Fi MCU, Raspberry Pi, etc.), run integration firmware, and manage cog discovery and addressing at boot.
 
+Surface-mount builds and boards are in [their own specification](surface-mount.md).
+
 ## Role
 
 A controller board:

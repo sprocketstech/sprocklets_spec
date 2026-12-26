@@ -4,6 +4,8 @@ Input cogs (`G-` boards whose primary function is measurement or sensing) read p
 
 Input cogs use the `G-` prefix. The `S-` prefix is reserved for **structure** boards (`S-RCN`, `S-LCN`, `S-SPC`, `S-TRM`).
 
+Surface-mount builds and boards are in [their own specification](surface-mount.md).
+
 ## Role
 
 An input cog:

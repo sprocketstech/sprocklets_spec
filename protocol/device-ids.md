@@ -16,6 +16,7 @@ repeating the values.
 | `0xDE03` | `G-TCL-KT` | `GTCLKT` | — | Reserved — thermocouple cog, planned (no board or firmware yet) | — | — |
 | `0xDE04` | `G-GPIO-01` | `GGPIO01` | `0x0001` | In development — designed, not built yet | `bin/G-GPIO-01/G-GPIO-01.json` | `sprocklet_gpio` |
 | `0xDE05` | `G-DHT-01` | `GDHT01` | `0x0001` | In development — designed, not built yet | `bin/G-DHT-01/G-DHT-01.json` | `sprocklet_dht` |
+| `0xDE06` | `G-SHT-01` | `GSHT01` | `0x0001` | In development — not built yet, no host support | `bin/G-SHT-01/G-SHT-01.json` | — (planned) |
 | `0xBEEF` | `G-EXAMPLE` | `GEXAMPLE` | `0x0001` | Reserved — example stub, never shipped | — | — |
 
 Paths refer to the `sprocklets` implementation repo. Each ID is declared in that board's

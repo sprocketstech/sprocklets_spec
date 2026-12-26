@@ -18,9 +18,14 @@ Settled decisions (don't reopen them without the user):
 - `+3V3` is limited to 300 mA continuous (a thermal limit of the regulator) and counts inside the 2 A.
 - `+3V3` reference regulators: LM1086CT-3.3 (tht) and AZ1117CH-3.3 (SMD), pin-compatible. `P-PGM-FT` (AP2115, bench
   adapter) needs no fuse and no TVS.
+- The surface-mount build is `smt_0402`, for PCBWay: 0402 passives, everything else as small as practical. Samtec connectors
+  and terminal blocks stay through-hole; pin headers are optional and through-hole (`hardware/surface-mount.md`).
+- The surface-mount ESP controllers (`C-ESP-12F`, `C-ESP-H2P`) use bare modules and PWR In: no USB, regulator or fuse.
+- Surface-mount boards and builds aren't published. Everything only about them goes in `hardware/surface-mount.md`, which the website leaves out;
+  don't name those boards in other files. Exception: `protocol/device-ids.md` keeps their IDs, so nobody reuses one.
 - All boards share one parts list with one part per value and build (`hardware/components.md`). I2C pull-ups are 5.1 kΩ.
 - Boards must pass both OSH Park (2-layer) and PCBWay (2-layer, 1 oz) rules: one combined rule set, the
-  stricter value of each (`hardware/mechanical.md#fabrication-rules`). Only exception: the USB-C connector on `P-USB-CP`. Signals 0.2 mm, absolute minimum 0.1524 mm;
+  stricter value of each (`hardware/mechanical.md#fabrication-rules`). Only exception: the USB-C connector on the `tht` build of `P-USB-CP`. Signals 0.2 mm, absolute minimum 0.1524 mm;
   vias 0.6/0.3 mm.
 - The programming address is `0x0A` (not `0x77`, used by many sensors, nor `0x00`, the I2C general call);
   assigned addresses are `0x10`–`0x76`. The controller
