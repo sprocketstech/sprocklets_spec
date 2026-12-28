@@ -56,7 +56,7 @@ A 6-pin Samtec **socket** (`SSW-106-02-G-S-RA`) mates with the cog's **In plug**
 
 Fixture socket pin *n* mates with cog In plug pin *n*, like any Out socket. The cog has no regulator: the ATtiny85 is powered from `+3V3`, so the programmer **must** supply target VCC on fixture pin 5. Either 3.3 V or 5 V works.
 
-With a 5 V programmer, the cog's `+3V3` rail and its `SDA`, `SCL` and `CPGM` lines are at 5 V, and `+3V3` and the I2C lines are also on its Out socket. The cog **must** therefore be disconnected from the chain, and any 3.3 V device wired to it (`G-GPIO-01` terminals, `G-DHT-01` module header) **must** be removed first.
+With a 5 V programmer, the cog's `+3V3` rail and its `SDA`, `SCL` and `CPGM` lines are at 5 V, and `+3V3` and the I2C lines are also on its Out socket. The cog **must** therefore be disconnected from the chain, and any 3.3 V device wired to it (`G-GPIO-01` and `G-DST-01` terminals, `G-DHT-01` module header) **must** be removed first.
 
 The 2×3 header pinout on `V-COG-P1`:
 

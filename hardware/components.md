@@ -15,9 +15,9 @@ Surface-mount builds and boards are in [their own specification](surface-mount.m
 
 | Value | Catalog name | `tht` | `smt_0805` | Use |
 |-------|--------------|-------|------------|-----|
-| 220 Ω | `220resistor` | Yageo CFR-25JB-52-220R | Vishay CRCW0805220RFKEA | LED load current, WS2812 data line, I/O protection on `G-GPIO-01` |
+| 220 Ω | `220resistor` | Yageo CFR-25JB-52-220R | Vishay CRCW0805220RFKEA | LED load current, WS2812 data line, I/O protection on `G-GPIO-01` and `G-DST-01` |
 | 1 kΩ | `1kresistor` | Yageo CFR-25JB-52-1K | Vishay CRCW08051K00FKEAC | Transistor base, indicator LEDs, series resistors on `DTR`/`RTS` of `P-PGM-FT` |
-| 5.1 kΩ | `5k1resistor` | Yageo CFR-25JB-52-5K1 | Yageo RC0805FR-075K1L | USB-C `CC1`/`CC2` pull-downs, I2C pull-ups, `CPGM_OUT` pull-down on every cog, data line pull-up on `G-DHT-01` |
+| 5.1 kΩ | `5k1resistor` | Yageo CFR-25JB-52-5K1 | Yageo RC0805FR-075K1L | USB-C `CC1`/`CC2` pull-downs, I2C pull-ups, `CPGM_OUT` pull-down on every cog, data line pull-up on `G-DHT-01` and `G-DST-01` |
 | 10 kΩ | `10kresistor` | Yageo CFR-25JB-52-10K | Yageo RC0805FR-0710KL | Logic pull-ups and pull-downs, including the WS2812 data line |
 | 100 nF | `100nfcapacitor` | KEMET C320C104K5R5TA | KEMET C0805C104K5RACTU | IC decoupling |
 | 10 µF ceramic | `10ufcapacitor` | TDK FG26X7R1E106KRT00 | Murata GRM21BR61E106KA73L | Regulator input; regulator output on SMD builds |

@@ -220,7 +220,7 @@ A cog can reset while the chain is running: its supply sags below 2.7 V (brown-o
 
 1. **Find the break** — Read register `0xff` of each cog in position order. The first one that fails is where recovery starts. Count **one reset event** for that position, however many cogs after it are down.
 2. **Address again** — Run step 2 of the [bootstrap sequence](#step-by-step) from that position on. `CPGM` stays high, so the cogs before it aren't disturbed.
-3. **Restore settings** — A reset cog has its default register values. Write back the last known value of every writable device register that differs from its default. Cogs can change their own registers (e.g. a switch that toggles the LED), so use the last value read or written. Never write `readonly` registers. On `G-LED-WS`, restore `ledType` and `numLeds` before any pixel. On `G-GPIO-01`, restore the outputs before the modes.
+3. **Restore settings** — A reset cog has its default register values. Write back the last known value of every writable device register that differs from its default. Cogs can change their own registers (e.g. a switch that toggles the LED), so use the last value read or written. Never write `readonly` registers, or [command registers](#command-registers). On `G-LED-WS`, restore `ledType` and `numLeds` before any pixel. On `G-GPIO-01`, restore the outputs before the modes.
 4. **Full reset, once** — If no cog answers at `0x0A`, drive `CPGM` low for at least 10 ms and run the whole sequence once. This is also what frees a bus held low by a cog. It restarts the working cogs as well, so do it only once per incident.
 5. **Offline** — If that fails too, mark the cog at the break and all after it offline. Retry every **30 s**, from that position and without the full reset unless the break is at position 0.
 
@@ -228,7 +228,7 @@ Recovery **must not** block the host's other work. Run it as a state machine.
 
 ### Reset loops
 
-A cog whose own load pulls the supply down resets again as soon as its settings are restored. After **3 reset events at the same position within 60 s**, the controller addresses the cog again but, instead of restoring it, writes its load-off state (`ledState` = 0 on the LED cogs, `io1Mode` = `io2Mode` = 0 on `G-GPIO-01`; `G-DHT-01` has no load, so nothing is written) and reports a fault. It restores the settings after 10 minutes without another reset event, or when the user changes a setting of that cog.
+A cog whose own load pulls the supply down resets again as soon as its settings are restored. After **3 reset events at the same position within 60 s**, the controller addresses the cog again but, instead of restoring it, writes its load-off state (`ledState` = 0 on the LED cogs, `io1Mode` = `io2Mode` = 0 on `G-GPIO-01`; `G-DHT-01` and `G-DST-01` have no load, so nothing is written) and reports a fault. It restores the settings after 10 minutes without another reset event, or when the user changes a setting of that cog.
 
 ### Fault reporting
 
@@ -297,6 +297,10 @@ Host integrations must declare cogs with a `position` matching physical plug ord
 ## Readonly registers
 
 sprk marks some registers `readonly` (e.g. switch state, click count). This is enforced in **host integrations** and documented in JSON schemas. The cog firmware **does not reject writes** to readonly registers — hosts should not write them.
+
+## Command registers
+
+sprk marks a register `command` when writing it makes the cog do something once, instead of changing a setting (`forget` on `G-DST-01`). A host writes it only when the user asks for it. It **must not** write it when it restores settings after a reset, and it **should** drop a command that wasn't sent before the cog reset.
 
 ## Device-specific registers
 

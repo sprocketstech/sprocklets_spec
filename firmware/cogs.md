@@ -183,7 +183,7 @@ entity DLED5V (device_id = 0xdead, device_version = 0x0001)
 }
 ```
 
-Attributes get consecutive registers from 5 on. The `register = N` option pins one to register `N`; the registers it skips are reserved for later use.
+Attributes get consecutive registers from 5 on. The `register = N` option pins one to register `N`; the registers it skips are reserved for later use. `readonly` and `command` tell hosts how to treat a register (see the [I2C protocol](../protocol/i2c.md#readonly-registers)).
 
 Board `.sboard` files link the sprk source with a path relative to the `.sboard`: `firmware sprk "firmware/G-LED-5V.sprk"`.
 

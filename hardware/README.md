@@ -33,7 +33,7 @@ Board part numbers follow:
 
 The PCB revision is not part of the name: it is the `v<N>` on the bottom silkscreen (see [board marking](mechanical.md#pcb-requirements)).
 
-Examples: `C-ESP-12`, `C-ESP-H2`, `G-LED-5V`, `G-LED-WS`, `G-GPIO-01`, `G-DHT-01`, `P-USB-CP`, `S-RCN-01`.
+Examples: `C-ESP-12`, `C-ESP-H2`, `G-LED-5V`, `G-LED-WS`, `G-GPIO-01`, `G-DHT-01`, `G-DST-01`, `P-USB-CP`, `S-RCN-01`.
 
 ## Shared requirements (all board types)
 
@@ -121,6 +121,7 @@ R10 **must** connect `CPGM_OUT` to `GND`. It keeps the next cog in reset while t
 | `2222a` | LED switch on `+5V` |
 | `1kresistor` | Transistor base |
 | `220resistor` | LED current limit |
+| `terminal_3` | Probe connections on `G-DST-01` |
 | `terminal_4` | LED and switch connections |
 
 ### Not yet in the new repo (needed for full chain)
