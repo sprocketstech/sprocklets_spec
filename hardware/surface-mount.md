@@ -42,6 +42,7 @@ The rules of [standard components](components.md) apply, with one manufacturer p
 | ESP32-H2 host | `esp32_h2_mini_1` | Espressif ESP32-H2-MINI-1-H4S, soldered flat | `C-ESP-H2P` |
 | NPN switch | `2222a` | Diodes MMBT2222ALP4-7B (DFN1006-3) | Pin-compatible by pad name (`E`/`B`/`C`) |
 | 3.3 V to 5 V buffer | `tc4427a` | Microchip TC4427AEUA (MSOP-8) | Pin-compatible with the DIP-8, so it shares the `tht` schematic |
+| Dual optocoupler | `ltv827` | Lite-On LTV-827S-TA1 (SMD-8, gull wing) | Pin-compatible with the DIP-8, so it shares the `tht` schematic. `G-RLY-01` keeps its 4 mm [isolation distance](drivers.md#isolation) |
 | Temperature and humidity | `sht40` | Sensirion SHT40-AD1B-R2, 1.5 × 1.5 mm, I2C address `0x44` | `G-SHT-01` |
 | USB-C power input | `usb_c_tht` | GCT USB4105-GF-A, SMD contacts with through-hole shell tabs | `P-USB-CP` |
 | GPIO header | `pin_header_2x5`, `pin_header_2x8` | As on the other builds, optional | Also `C-ESP-12F` (2×5) and `C-ESP-H2P` (2×8) |

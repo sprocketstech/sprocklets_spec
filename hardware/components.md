@@ -15,7 +15,7 @@ Surface-mount builds and boards are in [their own specification](surface-mount.m
 
 | Value | Catalog name | `tht` | `smt_0805` | Use |
 |-------|--------------|-------|------------|-----|
-| 220 Ω | `220resistor` | Yageo CFR-25JB-52-220R | Vishay CRCW0805220RFKEA | LED load current, WS2812 data line, I/O protection on `G-GPIO-01` and `G-DST-01` |
+| 220 Ω | `220resistor` | Yageo CFR-25JB-52-220R | Vishay CRCW0805220RFKEA | LED load current, optocoupler LEDs on `G-RLY-01`, WS2812 data line, I/O protection on `G-GPIO-01` and `G-DST-01` |
 | 1 kΩ | `1kresistor` | Yageo CFR-25JB-52-1K | Vishay CRCW08051K00FKEAC | Transistor base, indicator LEDs, series resistors on `DTR`/`RTS` of `P-PGM-FT` |
 | 5.1 kΩ | `5k1resistor` | Yageo CFR-25JB-52-5K1 | Yageo RC0805FR-075K1L | USB-C `CC1`/`CC2` pull-downs, I2C pull-ups, `CPGM_OUT` pull-down on every cog, data line pull-up on `G-DHT-01` and `G-DST-01` |
 | 10 kΩ | `10kresistor` | Yageo CFR-25JB-52-10K | Yageo RC0805FR-0710KL | Logic pull-ups and pull-downs, including the WS2812 data line |
@@ -47,6 +47,7 @@ Not used in new designs: 470 Ω (use 1 kΩ), 4.7 kΩ (use 5.1 kΩ), 4.7 µF (use
 | Cog MCU | `attiny85` | ATTINY85-20PU (DIP-8) | ATTINY85-20SU (SOIC-8, 5.3 mm body) | Yes |
 | NPN switch | `2222a` | PN2222A (TO-92) | MMBT2222A (SOT-23) | Yes, by pad name (`E`/`B`/`C`) |
 | 3.3 V to 5 V buffer | `tc4427a` / `lv1t34` | Microchip TC4427ACPA (DIP-8) | Nexperia 74LV1T34GV-Q100H (SOT753) | No: each build needs its own schematic. Used for WS2812 data |
+| Dual optocoupler | `ltv827` | Lite-On LTV-827 (DIP-8), any gain rank | — | Used on `G-RLY-01`. Outputs: 35 V maximum, polarized |
 | `+3V3` regulator | `lm1086` / `az1117c` | TI LM1086CT-3.3 (TO-220) | Diodes AZ1117CH-3.3TRG1 (SOT-223) | Yes: 1 `GND`, 2 `VOUT` (tab), 3 `VIN` |
 
 See [power](power.md) for regulator capacitors and thermal limits.

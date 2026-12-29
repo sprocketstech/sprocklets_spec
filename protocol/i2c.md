@@ -300,7 +300,7 @@ sprk marks some registers `readonly` (e.g. switch state, click count). This is e
 
 ## Command registers
 
-sprk marks a register `command` when writing it makes the cog do something once, instead of changing a setting (`forget` on `G-DST-01`). A host writes it only when the user asks for it. It **must not** write it when it restores settings after a reset, and it **should** drop a command that wasn't sent before the cog reset.
+sprk marks a register `command` when writing it makes the cog do something once, instead of changing a setting (`forget` on `G-DST-01`, `pulse1` on `G-RLY-01`). A host writes it only when the user asks for it. It **must not** write it when it restores settings after a reset, and it **should** drop a command that wasn't sent before the cog reset.
 
 ## Device-specific registers
 

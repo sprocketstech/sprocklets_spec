@@ -144,7 +144,7 @@ In development: designed, but not built or bench-tested yet.
 
 - **3.3 V only.** The pins are not 5 V tolerant. The board **must** be marked `3.3V MAX` next to J3, and `+5V` **must not** be on the terminal block: a slipped wire could put it on `+3V3`, and so on the logic supply of every board in the chain.
 - R1 and R2 limit the current of a shorted output to 15 mA.
-- The pins drive small LEDs and logic inputs, such as the gate input of a MOSFET module. Relays, motors and LED strips need their own driver and supply.
+- The pins drive small LEDs and logic inputs, such as the gate input of a MOSFET module. Relays, motors and LED strips need their own driver and supply. For relay boards use [`G-RLY-01`](#g-rly-01--isolated-relay-board-driver).
 - Whatever is powered from J3 counts against the 300 mA `+3V3` limit of the chain.
 - **The pins float** from power-up or reset until the host sets a mode. A load that must stay off needs its own pull-down.
 - **Only `IO1` has PWM**, at 3.9 kHz with 256 levels. The timer's only other output on an application pin is the inverse of `IO1`. The frequency doesn't suit hobby servos.
@@ -165,6 +165,68 @@ In development: designed, but not built or bench-tested yet.
 - Settings are lost at reset, so the host writes them after every address assignment.
 
 ESPHome integration: `sprocklet_gpio` component. It polls twice a second and uses the count to report a press that came and went in between.
+
+### `G-RLY-01` — isolated relay board driver
+
+In development: designed, but not built or bench-tested yet.
+
+| Property | Value |
+|----------|-------|
+| Device ID | See [device ID registry](../protocol/device-ids.md) |
+| Device version | `0x0001` |
+| Function | Two isolated outputs that act like switch contacts, for the inputs of a ready-made relay board |
+| Form | `4su_wtiny` |
+| Board source | `boards/cogs/G-RLY-01/G-RLY-01.sboard` |
+| Parts delta | `terminal_4`, `ltv827`, two `220resistor` |
+
+> **Not for mains.** Switching mains voltage with this board, or with a relay board connected to it, is neither supported nor recommended. See [isolation](#isolation).
+
+| J3 pin | Signal | From |
+|--------|--------|------|
+| 1 | `1+` | Collector of relay 1's transistor (U2 pin 6). LED driven by PB4 through R1 |
+| 2 | `1−` | Emitter of relay 1's transistor (U2 pin 5) |
+| 3 | `2+` | Collector of relay 2's transistor (U2 pin 8). LED driven by PB3 through R2 |
+| 4 | `2−` | Emitter of relay 2's transistor (U2 pin 7) |
+
+#### Wiring
+
+| Relay board input | `+` to | `−` to |
+|-------------------|--------|--------|
+| Low level trigger (on when `IN` is low) | `IN` | `GND` or `DC−` of the relay board |
+| High level trigger (on when `IN` is high) | `VCC` or `DC+` of the relay board | `IN` |
+
+- **The relay board needs its own supply**, and nothing of it may be connected to the chain: neither `+5V` nor `GND`. One shared ground wire removes the isolation.
+- A `JD-VCC` jumper on the relay board can stay in place, because the isolation is in the cog.
+- **Limits per output:** 24 V DC, 3 mA. A relay board input usually takes 2–5 mA (sellers' figures), so at the high end it depends on the gain of the optocoupler fitted: the LED gets about 8 mA, and LTV-827 guarantees 50 % of the LED current at 5 mA. Rank C (200 % or more) removes the doubt.
+- The outputs **must not** drive a bare relay coil, a motor or AC.
+- **The outputs have a polarity.** The wrong way round they withstand only 6 V, so 12 V or 24 V can destroy them.
+- **Off is the safe state.** Both outputs are open when the cog has no power, is in reset or has no address. A controller restart resets the chain, so it switches both relays off.
+
+#### Isolation
+
+- Copper connected to J3 **must** stay at least **4 mm** from all other copper, on both layers. No pour, track or part of the chain side may enter that area.
+- The optocoupler is rated for 5000 V RMS for one minute. **That is a rating of the part, not of the board.** The board, its terminal block and its wiring have not been assessed against any safety standard.
+- The isolation keeps the relay supply's noise and ground currents, and small wiring mistakes, off the chain. It is **not** a safety barrier: it **must not** be relied on to protect people or equipment from mains voltage.
+- It can't improve the relay board. Many cheap ones have too little distance between the relay contacts and the coil side.
+
+#### Registers
+
+| Register | Name | Access | Meaning |
+|----------|------|--------|---------|
+| 5 | `interlock` | read/write | 0 = independent relays (default). Otherwise only one relay can be on, and the other goes on no sooner than this time after it went off, in 0.1 s |
+| 6 | `hostTimeout` | read/write | Seconds without a register write after which both relays go off. 0 = never (default) |
+| 7, 8 | `relay1`, `relay2` | read/write | 0 = off, anything else = on. The cog clears it when the interlock, the timeout or a pulse switches the relay off |
+| 9, 10 | `pulse1`, `pulse2` | command | Switches the relay on for this time, in 0.1 s, and then off. Reads 0 once accepted |
+| 11, 12 | `state1`, `state2` | read-only | 1 = the output conducts now. Differs from `relay1` during a pulse or an interlock pause |
+
+- **Interlock:** the last request wins and switches the other relay off. If both are requested in one write, neither goes on. The pause also applies after a reset of the cog.
+- **Pulse:** a pulse on a relay that is already on ends with the relay off. The time counts from the moment the output conducts. Writing `relay1` ends a pulse at once.
+- **Host timeout:** a host that uses it **must** write a register more often than that, for example `hostTimeout` itself. Reads don't count. After a timeout the relays stay off until the host switches them on again.
+- Settings are lost at reset. The host **must** write `interlock` and `hostTimeout` before it switches a relay on.
+
+These functions don't replace a limit switch, a fuse or an emergency stop.
+
+ESPHome integration: `sprocklet_relay` component.
 
 ## Design guidelines
 
